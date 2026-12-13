@@ -16,7 +16,6 @@ def create_checkout_session(
     settings = get_settings()
     return stripe.checkout.Session.create(
         mode="payment",
-        payment_method_types=["card"],
         customer_email=user_email,
         line_items=[
             {
